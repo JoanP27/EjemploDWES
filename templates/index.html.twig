@@ -1,0 +1,42 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %} Inicio {% endblock %}
+{% block body %}
+    <header>
+        <h1> Inicio </h1>
+        <a href="{{ path('app_about') }}"> Acerca de </a>
+    </header>
+
+    <form action="{{ path('app_homepage') }}" method="post">
+        <input type="text" name="search">
+        <input type="text" name="phone">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Telefono
+                </th>
+                <th>
+                    Fecha Alta
+                </th>
+                <th>
+                    Ciudad
+                </th>
+            </tr>
+            {% for contacto in contactos %}
+                <tr>
+                    <td>{{ contacto.nombre }}</td>
+                    <td>{{ contacto.telefono }}</td>
+                    <td>{{ contacto.fechaAlta | date('d/m/Y H:i:s' )}}</td>
+                    <td>{{ contacto.ciudad.nombre }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

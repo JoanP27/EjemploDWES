@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacto index{% endblock %}
+
+{% block body %}
+    {% if errors %}
+        {% for error in errors %}
+            <li>{{ error.message }}</li>
+        {% endfor %}
+    {% endif %}
+    <h1>Contacto index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Telefono</th>
+                <th>FechaAlta</th>
+                <th>Edad</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for contacto in contactos %}
+            <tr>
+                <td>{{ contacto.id }}</td>
+                <td>{{ contacto.nombre }}</td>
+                <td>{{ contacto.telefono }}</td>
+                <td>{{ contacto.fechaAlta ? contacto.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ contacto.edad }}</td>
+                <td>
+                    <a href="{{ path('app_contacto_show', {'id': contacto.id}) }}">show</a>
+                    <a href="{{ path('app_contacto_edit', {'id': contacto.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_contacto_new') }}">Create new</a>
+{% endblock %}

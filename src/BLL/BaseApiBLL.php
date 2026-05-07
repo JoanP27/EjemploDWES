@@ -2,7 +2,9 @@
 
 namespace App\BLL;
 
+use Cassandra\Exception\ValidationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 abstract class BaseApiBLL
@@ -17,7 +19,10 @@ abstract class BaseApiBLL
 
     protected function guardarValidando($entity)
     {
-        $this->validator->validate($entity);
+        $errors = $this->validator->validate($entity);
+        if(count($errors > 0)) {
+            throw new BadRequestHttpException("Errores:".implode(",", $errors));
+        }
 
         $this->entityManager->persist($entity);
         $this->entityManager->flush();

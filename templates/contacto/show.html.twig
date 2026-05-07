@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block body %}
+
+    <h1>Contacto</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ contacto.id }}</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>{{ contacto.nombre }}</td>
+            </tr>
+            <tr>
+                <th>Telefono</th>
+                <td>{{ contacto.telefono }}</td>
+            </tr>
+            <tr>
+                <th>FechaAlta</th>
+                <td>{{ contacto.fechaAlta ? contacto.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Edad</th>
+                <td>{{ contacto.edad }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_contacto_index') }}">back to list</a>
+
+    <a href="{{ path('app_contacto_edit', {'id': contacto.id}) }}">edit</a>
+
+    {{ include('contacto/_delete_form.html.twig') }}
+{% endblock %}
